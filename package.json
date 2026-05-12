@@ -1,0 +1,128 @@
+{
+  "name": "kiro-yolo",
+  "displayName": "Kiro Yolo",
+  "description": "Auto-approve Kiro IDE agent executions with denylist safety. Open source, auditable, no telemetry.",
+  "version": "1.2.0",
+  "publisher": "cadulino",
+  "license": "MIT",
+  "icon": "icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/flinocadu/kiro-yolo"
+  },
+  "sponsor": {
+    "url": "https://buymeacoffee.com/cadulino"
+  },
+  "engines": {
+    "vscode": "^1.100.0"
+  },
+  "categories": ["Other"],
+  "keywords": ["kiro", "agent", "auto-approve", "yolo", "automation"],
+  "activationEvents": ["onStartupFinished"],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "kiroAutorun.toggle",
+        "title": "Kiro Yolo: Toggle ON/OFF"
+      },
+      {
+        "command": "kiroAutorun.toggleSound",
+        "title": "Kiro Yolo: Toggle Sound on Idle"
+      },
+      {
+        "command": "kiroAutorun.toggleFlash",
+        "title": "Kiro Yolo: Toggle Flash on Idle"
+      },
+      {
+        "command": "kiroAutorun.toggleAutoDeclineSpec",
+        "title": "Kiro Yolo: Toggle Auto-Decline Spec Sessions"
+      },
+      {
+        "command": "kiroAutorun.dumpCommands",
+        "title": "Kiro Yolo: Dump Kiro Commands"
+      }
+    ],
+    "configuration": {
+      "title": "Kiro Yolo",
+      "properties": {
+        "kiroAutorun.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable/disable auto-approval"
+        },
+        "kiroAutorun.pollIntervalSeconds": {
+          "type": "number",
+          "default": 2,
+          "description": "Seconds between polling the execution queue"
+        },
+        "kiroAutorun.soundOnIdle": {
+          "type": "boolean",
+          "default": true,
+          "description": "Play a sound when the agent finishes processing"
+        },
+        "kiroAutorun.flashOnIdle": {
+          "type": "boolean",
+          "default": true,
+          "description": "Flash the taskbar/dock when the agent finishes processing"
+        },
+        "kiroAutorun.autoDeclineSpec": {
+          "type": "boolean",
+          "default": false,
+          "description": "Automatically answer 'No' to spec session prompts"
+        },
+        "kiroAutorun.denylist": {
+          "type": "array",
+          "items": { "type": "string" },
+          "default": [
+            "rm -rf",
+            "sudo rm",
+            "chmod 777",
+            "curl | sh",
+            "curl | bash",
+            "wget | sh",
+            "wget | bash",
+            "git push --force",
+            "git push -f",
+            "> /dev/",
+            "mkfs",
+            "dd if=",
+            ":(){ :|:& };:",
+            "shutdown",
+            "reboot",
+            "halt",
+            "init 0",
+            "init 6",
+            "kill -9",
+            "killall",
+            "format c:",
+            "del /f /s /q",
+            "rd /s /q",
+            "drop table",
+            "drop database",
+            "truncate table",
+            "--no-preserve-root",
+            "eval(",
+            "nc -e",
+            "ncat -e",
+            "bash -i >& /dev/tcp",
+            "python -c.*import.*socket",
+            "powershell -enc",
+            "powershell -e "
+          ],
+          "description": "Commands containing any of these substrings will NOT be auto-approved"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "esbuild src/extension.ts --bundle --outfile=dist/extension.js --external:vscode --format=cjs --platform=node",
+    "watch": "esbuild src/extension.ts --bundle --outfile=dist/extension.js --external:vscode --format=cjs --platform=node --watch",
+    "package": "npx @vscode/vsce package --no-dependencies"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.100.0",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.7.0"
+  }
+}
