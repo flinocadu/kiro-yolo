@@ -2,7 +2,9 @@
 
 Auto-approve [Kiro IDE](https://kiro.dev) agent executions so you can go hands-free. Dangerous commands are blocked by a configurable denylist.
 
-**Open source. Zero telemetry. Fully auditable.**
+**100% open source. Zero telemetry. Fully auditable.**
+
+I built this for myself and use it daily. The [source code is public](https://github.com/flinocadu/kiro-yolo) — feel free to copy, fork, audit, or [buy me a coffee](https://buy.stripe.com/3cI5kDeW8gr5f0y7x96wE01) if it saves you time ☕
 
 ## Features
 
@@ -54,6 +56,8 @@ You can customize the denylist in VS Code settings.
 ## Support
 
 If this extension saves you time, consider [supporting the project](https://buy.stripe.com/3cI5kDeW8gr5f0y7x96wE01) ☕
+
+This is a personal project I use every day. It's free, open source, and always will be.
 
 ## License
 
