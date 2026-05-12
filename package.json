@@ -3,7 +3,7 @@
   "displayName": "Kiro Yolo",
   "description": "Auto-approve Kiro IDE agent executions with denylist safety. Open source, auditable, no telemetry.",
   "version": "1.2.0",
-  "publisher": "cadulino",
+  "publisher": "CarlosEduardoLino",
   "license": "MIT",
   "icon": "icon.png",
   "repository": {
