@@ -53,7 +53,7 @@ You can customize the denylist in VS Code settings.
 
 ## Support
 
-If this extension saves you time, consider [buying me a coffee](https://buymeacoffee.com/cadulino) ☕
+If this extension saves you time, consider [supporting the project](https://buy.stripe.com/3cI5kDeW8gr5f0y7x96wE01) ☕
 
 ## License
 
